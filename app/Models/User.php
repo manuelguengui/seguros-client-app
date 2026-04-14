@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 
 class User extends Authenticatable
 {
@@ -20,23 +21,20 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'nome',
         'email',
-        'tel',
-        'tel_secondary',
-        'photo',
-        'password',
-        "doc_ident",
-        "doc_identPDF",
-        "access_level_id",
-        "doc_validate",
-        "naturalness",
-        "province",
-        "born",
-        "gendle",
-        "marrystate",
-        "height",
-        "location",
+        'telefone_principal',
+        'telefone_opcional',
+        'foto',
+        'senha',
+        "documento_de_identidade",
+        "naturalidade",
+        "provincia",
+        "data_de_nascimento",
+        "estada_civil",
+        "altura",
+        "residencio",
+        "nivel_de_acesso_id",
         "created_by",
         "updated_by",
         "deleted_by",
@@ -44,31 +42,33 @@ class User extends Authenticatable
         "deleted_at",
     ];
 
-    
+
 
     protected $hidden = [
-        'password',
+        'senha',
         'remember_token',
     ];
 
-    
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'senha' => 'hashed',
         ];
     }
 
-
-
-    public function course(){
-        return $this->hasMany(Course_user::class);
+    public function funcionario()
+    {
+        return $this->hasOne(Funcionario::class);
     }
 
-    public function access_level(){
-        return $this->belongsTo(Access_level::class);
+    public function carregar_foto()
+    {
+        return Storage::url($this->foto);
     }
 
-
+    public function get_alunos(){
+        return $this->belongsToMany(Curso::class, "alunos")->withTimestamps();
+    }
 }

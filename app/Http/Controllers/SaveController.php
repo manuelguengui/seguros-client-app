@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class SaveController extends Controller
 {
-    public function save(){
-        if(Auth::id())
-            return view("admin.dashboard");
-        return view("save");
+    public function index(){
+         if(Auth::user()) return redirect()->route("dashboard");
+
+        return view("recuperar_senha");
     }
 }

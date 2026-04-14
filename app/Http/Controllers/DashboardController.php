@@ -7,10 +7,12 @@ use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
-    public function index(){
-        if(Auth::id())
-            return view("admin.dashboard");
-
-        return view("welcome");
+    public function index()
+    {
+        if(Auth::user()) 
+            return view("autenticado.dashboard");
+        
+            return redirect()->route("login");
+        
     }
 }

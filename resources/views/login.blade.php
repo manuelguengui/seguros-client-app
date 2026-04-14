@@ -16,9 +16,9 @@
                     </div>
 
                     <div class="my-3">
-                        <label for="password">Palavra-passe</label>
-                        <input type="password" name="password" id="password" class="form-control shadow-sm">
-                        @error('password')
+                        <label for="senha">Palavra-passe</label>
+                        <input type="password" name="senha" id="senha" class="form-control shadow-sm">
+                        @error('senha')
                             <span class="text-danger">{{ $message }}</span>
                         @enderror
                     </div>
@@ -29,7 +29,7 @@
 
                     </div>
                     <div class="text-center">
-                        {{-- @include('sign.util.img') --}}
+                        @include('util.logo')
                     </div>
                 </form>
             </div>
