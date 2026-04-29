@@ -24,7 +24,7 @@ Route::get("save", [SaveController::class, "index"])->name("save");
 Route::post("authenticate", [AutenticarController::class, "autenticar"])->name("authenticate");
 Route::get("/logout", [AutenticarController::class, "logout"])->name("logout");
 
-Route::group(["middleware" => "auth"], function () {
+// Route::group(["middleware" => "auth"], function () {
   Route::get("/", [DashboardController::class, "index"])->name("dashboard");
   Route::get("/perfil/{id?}", [UserController::class, "geUserProfil"])->name("perfil");
 
@@ -49,4 +49,4 @@ Route::group(["middleware" => "auth"], function () {
 
 
 
-});
+// });

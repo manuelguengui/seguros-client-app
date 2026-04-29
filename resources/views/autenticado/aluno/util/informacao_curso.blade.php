@@ -5,9 +5,9 @@
             <select name="curso" id="curso" class="form-control shadow-none" required>
                 <option value="">Nenhum curso selecionado</option>
 
-                @foreach ($cursos as $curso)
-                    <option value="{{ $curso->id }}">{{ $curso->curso }}</option>
-                @endforeach
+                {{-- @foreach ($cursos as $curso) --}}
+                    <option value="{{ $curso->id??"" }}">{{ $curso->curso??"" }}</option>
+                {{-- @endforeach --}}
             </select>
         </div>
     </div>
@@ -17,9 +17,9 @@
             <label for="periodo" class="form-label m-0">Periodo</label>
             <select name="periodo" id="periodo" class="form-control shadow-none">
                 <option>Nenhum periodo selecionado</option>
-                @foreach ($periodos as $periodo)
-                    <option value="{{ $periodo->id }}">{{ $periodo->periodo }}</option>
-                @endforeach
+                {{-- @foreach ($periodos as $periodo) --}}
+                    <option value="{{ $periodo->id??"" }}">{{ $periodo->periodo??"" }}</option>
+                {{-- @endforeach --}}
             </select>
         </div>
     </div>

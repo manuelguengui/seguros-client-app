@@ -21,7 +21,7 @@ class AlunoController extends UserController
     
 
     public function get_alunos(){
-        $aluno = User::with("cursos")->get();
+        // $aluno = User::with("cursos")->get();
         return view("autenticado.aluno.alunos", ["alunos"=>$aluno]);
     }
 
@@ -32,13 +32,16 @@ class AlunoController extends UserController
     public function index()
     {
 
-        $cursos = Curso::select("id", "curso")->orderBy("curso", "ASC")->get();
-        $periodos = Periodo::select("id", "periodo")->get();
-        $parametros = [
-            "cursos" => $cursos,
-            "periodos" => $periodos
-        ];
-        return view("autenticado.aluno.cadastro_alunos", $parametros);
+        // dd(encrypt(1, true));
+        dd(decrypt("eyJpdiI6ImtVdGNjQmVHdEVYbXlObXJyN2tTQ1E9PSIsInZhbHVlIjoiMGFXWk81bHE5cTBhalF1QklJU1hQZz09IiwibWFjIjoiMjM0YTg0NzA2YjFjM2E4NzE5ZjExYzhhZjUxNGIzYzUwYmRkZGFjZGNjZTZm ", true));
+
+        // $cursos = Curso::select("id", "curso")->orderBy("curso", "ASC")->get();
+        // $periodos = Periodo::select("id", "periodo")->get();
+        // $parametros = [
+        //     "cursos" => $cursos,
+        //     "periodos" => $periodos
+        // ];
+        return view("autenticado.aluno.cadastro_alunos");
     }
 
     public function cadastrar_aluno(Validar_cadastro_user $request)
@@ -46,6 +49,8 @@ class AlunoController extends UserController
         $request->validated();
         $user = $this->cadastrar_user($request);
 
+
+        
       
 
         if($user == "400"){
