@@ -1,60 +1,66 @@
-<?php
-use App\Models;
-
-?>
-
-
 <!DOCTYPE html>
 <html lang="pt">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {{-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"> --}}
-    {{-- <link rel="stylesheet" href="{{ asset('asset/css/style.css') }}"> --}}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{{ asset('asset/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('asset/css/mg.style.css') }}">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>{{config("app.name")}}</title>
+    <title>{{ config('app.name') }}</title>
 </head>
 
-<body>
+<body style="overflow: hidden;">
     <header class="">
-        <nav class="container-fluid navbar navbar-expand-md navbar-dark bg-primary">
+        <nav class="container-fluid navbar navbar-dark bg-success">
             <div class="container-fluid">
-                <a class="navbar-brand" href="{{ route('dashboard') }}">
+                <a class="navbar-brand" href="">
                     <img src="{{ url('storage/logo.png') }}" alt="" width="113">
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-               
-                @include('layout.navbar.navbar')
-               
+                @auth
+                    <button class="navbar-toggler d-md-none" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+
+                    @include('layout.navbar.mobileNavbar')
+
+
+                @endauth
+
 
 
 
             </div>
-            
+
         </nav>
     </header>
 
+    <section class="container-fluid pb-5 pb-md-1">
+        <div class="row">
+
+
+            <div class="col pb-5 pb-md-3" style="height: 100vh; overflow-y: auto;">
+                @yield('app')
+            </div>
+
+            @auth
+                @include('layout.navbar.desktopNavbar')
+            @endauth
+
+        </div>
+    </section>
+    <script src="{{ asset('asset/js/chart.js') }}" defer></script>
+    {{-- <script src="{{ asset('asset/js/bootstrap.bundle.min.js') }}" defer></script>
+    <script src="{{ asset('asset/js/bootstrap.min.js') }}" defer></script> --}}
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
     
 
-    <div class="offcanvas offcanvas-start" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel">
-        @include('layout.sidebar-convas')
-    </div>
-
-
-    @yield('content')
-
-    <script src="{{ asset('asset/js/bootstrap.bundle.min.js') }}"></script>
-    {{-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
-    </script> --}}
 </body>
 
 </html>
