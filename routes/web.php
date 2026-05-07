@@ -26,7 +26,6 @@ Route::group(["middleware" => "auth"], function () {
 
   Route::prefix('/')->group(function () {
     Route::get("", [DashboardController::class, "index"])->name("dashboard");
-
   });
   /**
    * Desenvolvedor: Manuel Guengui
@@ -54,6 +53,14 @@ Route::group(["middleware" => "auth"], function () {
    * **/
   Route::prefix('/users')->group(function () {
     Route::get("/", [UserController::class, "get_users"])->name("user");
+
+    Route::get("/create", [UserController::class, "create"])->name("user.create");
+
+    Route::post("/store", [UserController::class, "store"])->name("user.store");
+
+    Route::get("/edit/{id}", [UserController::class, "edit"])->name("user.edit");
+
+    Route::put("/update/{id}", [UserController::class, "update"])->name("user.update");
   });
 
 
@@ -131,5 +138,3 @@ Route::group(["middleware" => "auth"], function () {
     Route::get("/", [DocumentoController::class, "index"])->name("documentos");
   });
 });
-
-

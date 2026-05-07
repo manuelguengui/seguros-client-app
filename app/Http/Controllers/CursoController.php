@@ -42,6 +42,7 @@ class CursoController extends Controller
     return view("curso.create");
   }
 
+  
   public function store(CursoRequest $req)
   {
     $req->validated();

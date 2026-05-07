@@ -12,7 +12,8 @@
                     <select name="sexo" id="sexo" class="form-control shadow-none">
                         <option value="">Todos</option>
                         @foreach (config('UserTable.SEXO') as $sexo)
-                            <option value="{{ $sexo }}" {{ request('sexo') == $sexo ? 'selected' : '' }}>{{ $sexo }}</option>
+                            <option value="{{ $sexo }}" {{ request('sexo') == $sexo ? 'selected' : '' }}>
+                                {{ $sexo }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -21,7 +22,8 @@
                     <select name="curso" id="curso" class="form-control shadow-none">
                         <option value="">Todos</option>
                         @foreach ($cursos as $curso)
-                            <option value="{{ $curso->id }}" {{ request('curso') == $curso->id ? 'selected' : '' }}>{{ $curso->curso }}</option>
+                            <option value="{{ $curso->id }}" {{ request('curso') == $curso->id ? 'selected' : '' }}>
+                                {{ $curso->curso }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -57,7 +59,7 @@
                         <td class="text-center">{{ $key }}</td>
                         <td>{{ $user->nome }}</td>
                         <td class="text-center">{{ $user->email }}</td>
-                        <td class="text-center">{{ $user->N_Documento }}</td>
+                        <td class="text-center">{{ $user->doc_num }}</td>
                         <td class="text-center">{{ $user->sexo }}</td>
                         <td class="text-center">{{ $user->curso }}</td>
                         <td class="text-center">{{ $user->criado_em ?? 'Vazio' }}</td>
@@ -67,10 +69,10 @@
                         <td class="text-center">
                             <a href="{{ route('delete.aluno', $user->userId) }}" class="text-danger fs-6 mx-1"
                                 title="Apagar"><i class="bi bi-trash"></i></a>
-                            <a href="{{ route('edit.aluno', $user->userId) }}" class="text-primary fs-6 mx-1" title="Editar"><i
-                                    class="bi bi-pencil"></i></a>
-                            <a href="{{ route('show.aluno', $user->userId) }}" class="text-info fs-6 mx-1" title="Visualizar"><i
-                                    class="bi bi-eye"></i></a>
+                            <a href="{{ route('edit.aluno', $user->userId) }}" class="text-primary fs-6 mx-1"
+                                title="Editar"><i class="bi bi-pencil"></i></a>
+                            <a href="{{ route('show.aluno', $user->userId) }}" class="text-info fs-6 mx-1"
+                                title="Visualizar"><i class="bi bi-eye"></i></a>
                         </td>
 
                     </tr>

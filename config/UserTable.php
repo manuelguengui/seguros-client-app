@@ -9,18 +9,25 @@
 
 return [
 
-  "SEXO" => [
-    "M",
-    "F"
+  "SEXO" => ["Masculino","Feminino"],
+
+  "USUARIO"=>[
+    "Aluno(a)",
+    "Formador(a)",
+    "Programador(a)",
+    "Secretário(a)",
+    "Gerente",
+    "Director(a)",
   ],
 
-  "ACESSO"=>[
-    "Aluno",
-    "Formador",
-    "Programador",
-    "Secretário",
-    "Tecnico de Informática",
-  ]
+  "DOC_IDENTFICACAO" => [
+    "Cédula",
+    "B.I",
+    "Passaporte",
+  ],
+
+
+  "PASSWORD"=>"YiRyaM9LofbpYISRkH5ds0kACjWPdquh",
 
 
 ];

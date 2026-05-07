@@ -38,7 +38,7 @@
                         <td class="text-center">{{ $key }}</td>
                         <td>{{ $user->nome }}</td>
                         <td class="text-center">{{ $user->email }}</td>
-                        <td class="text-center">{{ $user->N_Documento }}</td>
+                        <td class="text-center">{{ $user->doc_num }}</td>
                         <td class="text-center">{{ $user->sexo }}</td>
                         <td class="text-center">{{ $user->criado_em ?? 'Vazio' }}</td>
                         <td class="text-center">{{ $user->actualizado_em ?? 'Vazio' }}</td>

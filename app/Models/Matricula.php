@@ -14,10 +14,13 @@ class Matricula extends Model
     protected $fillable = [
         "user_id",
         "curso_id",
+        "periodo",
         "created_by",
         "updated_by",
         "deleted_by",
         "updated_at",
         "deleted_at",
     ];
+
+    
 }

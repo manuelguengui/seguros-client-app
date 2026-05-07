@@ -8,6 +8,8 @@
         <a href="{{ route('formadors') }}" class="text-decoration-none btn btn-outline-primary btn-sm {{Route::is("formadors") ? "active" : ""}}">Formadores</a>
         |
         <a href="{{ route('funcionario') }}" class="text-decoration-none btn btn-outline-primary btn-sm {{Route::is("funcionario") ? "active" : ""}}">Funcionário internos</a>
+        |
+        <a href="{{ route('user.create') }}" class="text-decoration-none btn btn-outline-primary btn-sm {{Route::is("user.create") ? "active" : ""}}">Cadastrar usuário</a>
 
         
     </nav>
