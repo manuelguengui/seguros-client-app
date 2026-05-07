@@ -28,7 +28,7 @@ class HelperUsers extends Controller
             $alunos->where("users.sexo", $req->sexo);
         }
 
-        $alunos = $alunos->orderBy("matriculas.created_at", "desc")->paginate(16);
+        $alunos = $alunos->orderBy("matriculas.created_at", "desc")->paginate(10);
 
         return $alunos;
     }

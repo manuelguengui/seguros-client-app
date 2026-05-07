@@ -67,7 +67,7 @@ class UserController extends Controller
       if ($req->search)
          $users->where("nome", "like", "%" . $req . "%")->orWhere("doc_num", "like", "%" . $req . "%");
 
-      $users = $users->orderBy("created_at", "desc")->paginate(20);
+      $users = $users->orderBy("created_at", "desc")->paginate(10);
 
       $parametros = [
          "users" => $users,
