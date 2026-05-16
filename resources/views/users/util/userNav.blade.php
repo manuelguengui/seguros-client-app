@@ -1,15 +1,14 @@
 <section class="row bg-stiandressa-secondary px-3 ps-md-5 d-none d-md-block">
     <nav class=" py-2 ps-md-5">
-        <a href="{{ route('user') }}" class="text-decoration-none btn btn-outline-primary btn-sm {{Route::is("user") ? "active" : ""}}">Todos</a> 
+        <a href="{{ route('usuarios') }}" class="shadow-none text-decoration-none btn btn-outline-primary btn-sm {{Route::is("usuarios") ? "active" : ""}}">Usuários</a> 
         |
-        <a href="{{ route('aluno') }}" class="text-decoration-none btn btn-outline-primary btn-sm  {{Route::is("aluno") ? "active" : ""}}">Alunos</a>
+        <a href="{{ route('cadastro_usuarios') }}" class="text-decoration-none btn btn-outline-primary btn-sm shadow-none {{Route::is("cadastro_usuarios") ? "active" : ""}}">Cadastrar usuário</a>
 
+        @if ($user??false)
         |
-        <a href="{{ route('formadors') }}" class="text-decoration-none btn btn-outline-primary btn-sm {{Route::is("formadors") ? "active" : ""}}">Formadores</a>
-        |
-        <a href="{{ route('funcionario') }}" class="text-decoration-none btn btn-outline-primary btn-sm {{Route::is("funcionario") ? "active" : ""}}">Funcionário internos</a>
-        |
-        <a href="{{ route('user.create') }}" class="text-decoration-none btn btn-outline-primary btn-sm {{Route::is("user.create") ? "active" : ""}}">Cadastrar usuário</a>
+           <a href="#" class="text-decoration-none btn btn-outline-primary btn-sm shadow-none active">Editar usuário</a> 
+        @endif
+        
 
         
     </nav>

@@ -1,140 +1,133 @@
 <?php
 
+use App\Http\Controllers\CoberturaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\CursoController;
-use App\Http\Controllers\AlunoController;
-use App\Http\Controllers\FormadorController;
-use App\Http\Controllers\FuncionarioController;
-use App\Http\Controllers\TarefaController;
 use App\Http\Controllers\DocumentoController;
+use App\Http\Controllers\EmpresasController;
+use App\Http\Controllers\SeguroController;
+use App\Http\Controllers\PagamentoSeguroController;
+use App\Http\Controllers\SinistroController;
+use App\Http\Controllers\AgendamentoController;
+use App\Http\Controllers\PerfilController;
 
 
+Route::get("/login", [UserController::class, "login"])->name("login");
+Route::post("/logar", [UserController::class, "logar"])->name("logar");
+Route::get("/recuperar_senha", [UserController::class, "recuperar_senha"])->name("recuperar_senha");
+Route::post("/recuperar_senha", [UserController::class, "recuperar_senha"])->name("recuperar");
+
+Route::middleware("auth")->group(function () {
+
+  Route::get("/", [DashboardController::class, "dashboard"])->name("dashboard");
 
 
+  Route::prefix("/coberturas")->group(function () {
+    Route::get("/", [CoberturaController::class, "index"])->name("coberturas");
+    Route::get("/cadastro", [CoberturaController::class, "cadastro"])->name("cadastro_cobertura");
+    Route::post("/cadastrar", [CoberturaController::class, "cadastrar"])->name("cadastrar_cobertura");
 
 
-
-
-Route::get("/login", [UserController::class, "index"])->name("login");
-Route::post("/login", [UserController::class, "login"])->name("login");
-
-
-Route::group(["middleware" => "auth"], function () {
-
-
-  Route::prefix('/')->group(function () {
-    Route::get("", [DashboardController::class, "index"])->name("dashboard");
-  });
-  /**
-   * Desenvolvedor: Manuel Guengui
-   * Rotas para curso
-   * **/
-  Route::prefix('/cursos')->group(function () {
-
-    Route::get("/", [CursoController::class, "index"])->name("curso");
-
-    Route::get("/create", [CursoController::class, "create"])->name("curso.create");
-
-    Route::post("/store", [CursoController::class, "store"])->name("curso.store");
-
-    Route::get("/edit/{id}", [CursoController::class, "edit"])->name("curso.edit");
-
-    Route::put("/update/{id}", [CursoController::class, "update"])->name("curso.update");
-
-    Route::get("/delete/{id}", [CursoController::class, "delete"])->name("curso.delete");
+    Route::get("/apagar/{cobertura}", [CoberturaController::class, "apagar"])->name("apagar_cobertura");
+    Route::get("/editar/{cobertura}", [CoberturaController::class, "editar"])->name("editar_cobertura");
+    Route::put("/actualizar/{cobertura}", [CoberturaController::class, "actualizar"])->name("actualizar_cobertura");
+    Route::get("/mostrar/{cobertura}", [CoberturaController::class, "mostrar"])->name("mostrar_cobertura");
   });
 
 
-  /**
-   * Desenvolvedor: Manuel Guengui
-   * Rotas para usuário
-   * **/
-  Route::prefix('/users')->group(function () {
-    Route::get("/", [UserController::class, "get_users"])->name("user");
+  Route::prefix("/agendamentos")->group(function () {
+    Route::get("/", [AgendamentoController::class, "index"])->name("agendamentos");
+    // Route::get("/cadastro", [AgendamentoController::class, "cadastro"])->name("cadastro_agendamento");
+    Route::post("/cadastrar", [AgendamentoController::class, "cadastrar"])->name("cadastrar_agendamento");
 
-    Route::get("/create", [UserController::class, "create"])->name("user.create");
-
-    Route::post("/store", [UserController::class, "store"])->name("user.store");
-
-    Route::get("/edit/{id}", [UserController::class, "edit"])->name("user.edit");
-
-    Route::put("/update/{id}", [UserController::class, "update"])->name("user.update");
+    Route::get("/apagar/{agendamento}", [AgendamentoController::class, "apagar"])->name("apagar_agendamento");
+    Route::get("/editar/{agendamento}", [AgendamentoController::class, "editar"])->name("editar_agendamento");
+    Route::put("/actualizar/{agendamento}", [AgendamentoController::class, "actualizar"])->name("actualizar_agendamento");
   });
 
 
+  Route::prefix("/seguro")->group(function () {
+    Route::get("/", [SeguroController::class, "index"])->name("seguro");
+    Route::get("/cadastro", [SeguroController::class, "cadastro"])->name("cadastro_seguro");
+    Route::post("/cadastrar", [SeguroController::class, "cadastrar"])->name("cadastrar_seguro");
 
-  /**
-   * Desenvolvedor: Manuel Guengui
-   * Rotas para Alunos
-   * **/
-  Route::prefix('/alunos')->group(function () {
-    Route::get("/", [AlunoController::class, "get_alunos"])->name("aluno");
 
-    Route::get("/edit/{id}", [AlunoController::class, "edit"])->name("edit.aluno");
-
-    Route::put("/update/{id}", [AlunoController::class, "update"])->name("update.aluno");
-
-    Route::get("/show/{id}", [AlunoController::class, "show"])->name("show.aluno");
-
-    Route::get("/delete/{id}", [AlunoController::class, "delete"])->name("delete.aluno");
+    Route::get("/apagar/{seguro}", [SeguroController::class, "apagar"])->name("apagar_seguro");
+    Route::get("/editar/{seguro}", [SeguroController::class, "editar"])->name("editar_seguro");
+    Route::put("/actualizar/{seguro}", [SeguroController::class, "actualizar"])->name("actualizar_seguro");
+    Route::get("/mostrar/{seguro}", [SeguroController::class, "mostrar"])->name("mostrar_seguro");
   });
 
 
 
-  /**
-   * Desenvolvedor: Manuel Guengui
-   * Rotas para Formador
-   * **/
-  Route::prefix('/formadors')->group(function () {
-    Route::get("/", [FormadorController::class, "get_formadores"])->name("formadors");
-    Route::get("/edit/{id}", [FormadorController::class, "edit"])->name("edit.formadors");
+  Route::prefix("/pagamentos")->group(function () {
 
-    Route::put("/update/{id}", [FormadorController::class, "update"])->name("update.formadors");
+    Route::get("/", [PagamentoSeguroController::class, "index"])->name("pagamentos");
 
-    Route::get("/show/{id}", [FormadorController::class, "show"])->name("show.formadors");
+    Route::get("/cadastro/{empresa}/{seguro}/{pagamento}", [PagamentoSeguroController::class, "cadastro"])->name("cadastro_pagamento"); // actualizar seguro vencido da empresa
 
-    Route::get("/delete/{id}", [FormadorController::class, "delete"])->name("delete.formadors");
+    Route::post("/cadastrar/{seguro}/{empresa}", [PagamentoSeguroController::class, "cadastrar"])->name("cadastrar_pagamento"); // actualizar seguro vencido da empresa
+
+    // Apagar pagamento de seguro efectuado
+    Route::get("/apagar/{pagamento}", [PagamentoSeguroController::class, "apagar"])->name("apagar_pagamento");
+
+    //Actualizar pagamento de seguro efectuado
+    Route::get("/editar/{empresa}/{seguro}/{pagamento}", [PagamentoSeguroController::class, "editar"])->name("editar_pagamento");
+
+    Route::put("/actualizar/{pagamento}", [PagamentoSeguroController::class, "actualizar"])->name("actualizar_pagamento");
+  });
+
+
+  Route::prefix("/sinistros")->group(function () {
+    Route::get("/", [SinistroController::class, "index"])->name("sinistros");
+    // Route::get("/cadastro", [SinistroController::class, "cadastro"])->name("cadastro_empresa");
+    // Route::post("/cadastrar", [SinistroController::class, "cadastrar"])->name("cadastrar_empresa");
+
+
+    // Route::get("/mostrar/{empresa}", [SinistroController::class, "mostrar"])->name("mostrar_empresa");
+    // Route::get("/editar/{empresa}", [SinistroController::class, "editar"])->name("editar_empresa");
+    // Route::put("/actualizar/{empresa}", [SinistroController::class, "actualizar"])->name("actualizar_empresa");
+    // Route::get("/apagar/{empresa}", [SinistroController::class, "apagar"])->name("apagar_empresa");
   });
 
 
 
 
-  Route::prefix('/funcionario')->group(function () {
-    Route::get("/", [FuncionarioController::class, "get_funcionarios"])->name("funcionario");
+  Route::prefix("/empresas")->group(function () {
+    Route::get("/", [EmpresasController::class, "index"])->name("empresas");
+    Route::get("/cadastro", [EmpresasController::class, "cadastro"])->name("cadastro_empresa");
+    Route::post("/cadastrar", [EmpresasController::class, "cadastrar"])->name("cadastrar_empresa");
 
-    Route::get("/edit/{id}", [FuncionarioController::class, "edit"])->name("edit.funcionario");
 
-    Route::put("/update/{id}", [FuncionarioController::class, "update"])->name("update.funcionario");
-
-    Route::get("/show/{id}", [FuncionarioController::class, "show"])->name("show.funcionario");
-
-    Route::get("/delete/{id}", [FuncionarioController::class, "delete"])->name("delete.funcionario");
+    Route::get("/mostrar/{empresa}", [EmpresasController::class, "mostrar"])->name("mostrar_empresa");
+    Route::get("/editar/{empresa}", [EmpresasController::class, "editar"])->name("editar_empresa");
+    Route::put("/actualizar/{empresa}", [EmpresasController::class, "actualizar"])->name("actualizar_empresa");
+    Route::get("/apagar/{empresa}", [EmpresasController::class, "apagar"])->name("apagar_empresa");
   });
 
 
+  Route::prefix("/usuarios")->group(function () {
+    Route::get("/", [UserController::class, "index"])->name("usuarios");
+    Route::get("/cadastro", [UserController::class, "cadastro"])->name("cadastro_usuarios");
+    Route::post("/cadastrar", [UserController::class, "cadastrar"])->name("cadastar_usuarios");
 
-  Route::prefix('/tarefas')->group(function () {
-    Route::get("/", [TarefaController::class, "index"])->name("tarefa");
-
-    Route::get("/create", [TarefaController::class, "create"])->name("create.tarefa");
-
-    Route::post("/store", [TarefaController::class, "store"])->name("store.tarefa");
-
-    Route::get("/edit/{id}", [TarefaController::class, "edit"])->name("edit.tarefa");
-
-    Route::put("/update/{id}", [TarefaController::class, "update"])->name("update.tarefa");
-
-    Route::get("/show/{id}", [TarefaController::class, "show"])->name("show.tarefa");
-
-    Route::get("/delete/{id}", [TarefaController::class, "delete"])->name("delete.tarefa");
+    Route::get("/mostrar/{user}", [UserController::class, "mostrar"])->name("mostrar_usuarios");
+    Route::get("/editar/{user}", [UserController::class, "editar"])->name("editar_usuarios");
+    Route::put("/actualizar/{user}", [UserController::class, "actualizar"])->name("actualizar_usuarios");
+    Route::get("/apagar/{user}", [UserController::class, "apagar"])->name("apagar_usuarios");
+    Route::get("/sair", [UserController::class, "sair"])->name("sair_usuarios");
   });
 
 
 
 
-  Route::prefix('/documentos')->group(function () {
-    Route::get("/", [DocumentoController::class, "index"])->name("documentos");
+  // perfil
+   Route::prefix("/perfil")->group(function () {
+    Route::get("/", [UserController::class, "index"])->name("perfil");
+    
   });
+
+
+
 });

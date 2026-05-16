@@ -4,42 +4,75 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
-use App\Models\Curso;
+use App\Models\Sinistro;
+use App\Models\Empresa;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Util\HelperUsers;
 
 
+
 class DashboardController extends Controller
 {
-
-  protected $search;
-  protected $curso;
-
- 
-
-
-  public function index(Request $req)
+  public function dashboard()
   {
 
+  
+    /*
+    |--------------------------------------------------------------------------
+    | MESES
+    |--------------------------------------------------------------------------
+    */
 
-    if (!Auth::user()) return redirect()->route("login");
+    $meses = config('Util.MANTH');
+// dd($meses);
+    /*
+    |--------------------------------------------------------------------------
+    | EMPRESAS COM SINISTROS
+    |--------------------------------------------------------------------------
+    */
 
-    $alunos = HelperUsers::GET_ALUNOS($req);
+    $empresas = Empresa::with('sinistros')->get();
 
-    $cursos = Curso::withCount('matriculas')->get();
+    $series = [];
 
-    // separar dados para o gráfico
-    $labels = $cursos->pluck('curso'); // nomes dos cursos
-    $series = $cursos->pluck('matriculas_count'); // quantidade de alunos
+    foreach ($empresas as $empresa) {
 
+      $dados = [];
 
-    $parametros = [
-      "alunos" => $alunos,
-      "labels" => $labels,
-      "series" => $series,
-      "cursos" => $cursos,
-    ];
+      foreach ($meses as $numeroMes => $nomeMes) {
 
-    return view("Dashboard", $parametros);
+        $total = $empresa->sinistros
+          ->filter(function ($sinistro) use ($numeroMes) {
+
+            return $sinistro->created_at->month == $numeroMes;
+          })
+          ->count();
+
+        $dados[] = $total;
+      }
+
+      $series[] = [
+        'name' => $empresa->empresa,
+        'data' => $dados
+      ];
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | GRÁFICO PIZZA
+    |--------------------------------------------------------------------------
+    */
+
+    $activos = Sinistro::where('status', true)->count();
+
+    $inactivos = Sinistro::where('status', false)->count();
+
+    return view('dashboard', compact(
+      'series',
+      'meses',
+      'activos',
+      'inactivos'
+    ));
+
   }
 }

@@ -24,16 +24,19 @@ class UserRequest extends FormRequest
     {
         return [
             "nome" => ["required", "max:255"],
-            "email" => ["required", "max:255"],
-            "tel" => ["required", "max:15"],
-            "tel_op" => ["max:15"],
-            "sexo" => ["required", "max:10", "in:".implode(",",config("UserTable.SEXO"))],
-            "doc" => ["required", "max:15", "in:".implode(",",config("UserTable.DOC_IDENTFICACAO"))],
-            "doc_num" => ["required", "max:50"],
-            "data_nascimento" => ["required", "date"],
-            "user" => ["required", "max:50", "in:".implode(",",config("UserTable.USUARIO"))],
-            "foto" => ["image", "in:jpg,png,jpeg"],
-            "residencia" => ["required", "max:255"],
+            "email" => ["required", "max:255", "unique:users,email,except,id"],
+            "perfil" => ["required", "in:".implode(",",config("UserTable.PERFIL"))],
+
+
+            // "tel" => ["required", "max:15"],
+            // "tel_op" => ["max:15"],
+            // "sexo" => ["required", "max:10", "in:".implode(",",config("UserTable.SEXO"))],
+            // "doc" => ["required", "max:15", "in:".implode(",",config("UserTable.DOC_IDENTFICACAO"))],
+            // "doc_num" => ["required", "max:50"],
+            // "data_nascimento" => ["required", "date"],
+            // "user" => ["required", "max:50", "in:".implode(",",config("UserTable.USUARIO"))],
+            // "foto" => ["image", "in:jpg,png,jpeg"],
+            // "residencia" => ["required", "max:255"],
         ];
     }
 
@@ -43,39 +46,43 @@ class UserRequest extends FormRequest
         
 
         return [
-            "nome.required" => "Digite o nome do usuário",
+            "nome.required" => "Digite o nome do ",
             "nome.max" => "O nome teve ter no máximo :max",
 
             "email.required" => "Digite o email do usuário",
             "email.max" => "O email teve ter no máximo :max",
 
-            "tel.required" => "Digite o Telefone do usuário",
-            "tel.max" => "O telefone teve ter no máximo :max",
-            "tel_op.max" => "O telefone teve ter no máximo :max",
+            "perfil.required" => "selecione o perfil do usuário",
+            "perfil.in" => "perfil inválido",
 
-            "user.required" => "Seleecione usuário",
-            "user.max" => "Usuário teve ter no máximo :max",
-            "user.in" => "Usuário invalido",
 
-            "sexo.required" => "Selecione sexo",
-            "sexo.max" => "Sexo teve ter no máximo :max",
-            "sexo.in" => "O Periodo de ser: ". implode(",", config("UserTable.SEXO")),
+            // "tel.required" => "Digite o Telefone do usuário",
+            // "tel.max" => "O telefone teve ter no máximo :max",
+            // "tel_op.max" => "O telefone teve ter no máximo :max",
 
-            "doc.required" => "Selecione documento",
-            "doc.max" => "Doc teve ter no máximo :max",
-            "doc.in" => "Doc de ser: ".implode(",", config("UserTable.DOC_IDENTFICACAO")),
+            // "user.required" => "Seleecione usuário",
+            // "user.max" => "Usuário teve ter no máximo :max",
+            // "user.in" => "Usuário invalido",
 
-            "doc_num.required" => "Preencha o n° do documento",
-            "doc_num.max" => "N° do documento teve ter no máximo :max",
+            // "sexo.required" => "Selecione sexo",
+            // "sexo.max" => "Sexo teve ter no máximo :max",
+            // "sexo.in" => "O Periodo de ser: ". implode(",", config("UserTable.SEXO")),
 
-            "data_nascimento.required" => "Selecione data de nascimento",
-            "data_nascimento.date" => "Deve ser uma data",
+            // "doc.required" => "Selecione documento",
+            // "doc.max" => "Doc teve ter no máximo :max",
+            // "doc.in" => "Doc de ser: ".implode(",", config("UserTable.DOC_IDENTFICACAO")),
 
-            "foto.image" => "Seleciona uma foto no formato :image",
-            "foto.in" => "Seleciona foto no formato: jpg, png, jpeg",
+            // "doc_num.required" => "Preencha o n° do documento",
+            // "doc_num.max" => "N° do documento teve ter no máximo :max",
 
-            "residencia.required" => "Digite residencia",
-            "residencia.max" => "Residência teve ter no máximo max",
+            // "data_nascimento.required" => "Selecione data de nascimento",
+            // "data_nascimento.date" => "Deve ser uma data",
+
+            // "foto.image" => "Seleciona uma foto no formato :image",
+            // "foto.in" => "Seleciona foto no formato: jpg, png, jpeg",
+
+            // "residencia.required" => "Digite residencia",
+            // "residencia.max" => "Residência teve ter no máximo max",
         ];
     }
 }

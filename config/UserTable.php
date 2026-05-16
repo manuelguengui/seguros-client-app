@@ -11,13 +11,13 @@ return [
 
   "SEXO" => ["Masculino","Feminino"],
 
-  "USUARIO"=>[
-    "Aluno(a)",
-    "Formador(a)",
+  "PERFIL"=>[
+    // "Aluno(a)",
+    // "Formador(a)",
     "Programador(a)",
-    "Secretário(a)",
-    "Gerente",
-    "Director(a)",
+    // "Secretário(a)",
+    // "Gerente",
+    // "Director(a)",
   ],
 
   "DOC_IDENTFICACAO" => [

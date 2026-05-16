@@ -1,118 +1,116 @@
 @extends('layout.app')
 @section('app')
+    @include('util.dashboardNav')
     <h2 class="mt-2 mb-3 text-primary">Dashboard</h2>
 
     <section class="container-fluid p-0 m-0">
-        <section class="row">
-            <div class="col-12 table-responsive">
+        <div class="row">
 
-              <section class="text-end">
-                <form action="{{route("dashboard")}}" method="GET">
-                  @csrf
-                 
-                  <div class="btn-group mb-1">
-                    <select name="curso" id="curso" class="form-control shadow-none">
-                      <option value="">Todos</option>
-                      @foreach ($cursos as $curso)
-                        <option value="{{$curso->id}}" {{ request('curso') == $curso->id ? 'selected' : '' }}>{{$curso->curso}} </option>
-                      @endforeach
-                    </select>
-                  </div>
+            {{-- Gráfico de Barras --}}
+            <div class="col-12 col-lg-8 mb-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Sinistros por Empresa/Mês</h5>
+                    </div>
 
-                   <div class="btn-group mb-1">
-                    <input type="search" name="search" class="form-control shadow-none" value="{{request('search')}}" placeholder="Pesquisar nome ou documento">
-                    <button type="submit" class="btn btn-outline-success bi bi-search shadow-none"> </button>
-                  </div>
-
-                </form>
-              </section>
-
-                <table class="table table-striped table-hover table-primary table-sm table-bordered">
-                    <thead class="table-dark">
-                        <tr class="text-center">
-                            <th>#</th>
-                            <th>Nome</th>
-                            <th>Email</th>
-                            <th>Curso</th>
-                            <th>Cadastrado em</th>
-                            <th>Actulizado em</th>
-                            <th>Criado por </th>
-                            <th>Actulizado por</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-
-                        @forelse ($alunos as $key => $aluno)
-                            <tr class="text-center">
-                                <td class="text-center">{{ ++$key }}</td>
-                                <td class="text-center">{{ $aluno->nome }}</td>
-                                <td class="text-center">{{ $aluno->email }}</td>
-                                <td class="text-center">{{ $aluno->curso }}</td>
-                                <td class="text-center">{{ $aluno->criado_em }}</td>
-                                <td class="text-center">{{ $aluno->actualizado_em??"Vazio"}}</td>
-                                <td class="text-center">{{ $aluno->criado_por??"Ninguém" }}</td>
-                                <td class="text-center">{{ $aluno->actualizado_por??"Ninguém" }}</td>
-                            </tr>
-                        @empty
-
-                             <tr>
-                        <td colspan="100">
-                            <div class="alert alert-warnin text-center fw-bolder">
-                                Nenhum registro encontrado
-                            </div>
-                        </td>
-                    </tr>
-                        @endforelse
-
-
-                    </tbody>
-                </table>
-
-
-                <section>
-                  {{$alunos->links()}}
-                </section>
-
+                    <div class="card-body">
+                        <div id="graficoBarra"></div>
+                    </div>
+                </div>
             </div>
 
+            {{-- Gráfico Pizza --}}
+            <div class="col-12 col-lg-4 mb-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Estado dos Sinistros</h5>
+                    </div>
 
-
-            <div class="col-12 col-md-10 mb-4 my-md-5">
-                <div id="DashboardChart"></div>
+                    <div class="card-body">
+                        <div id="graficoPizza"></div>
+                    </div>
+                </div>
             </div>
-        </section>
 
-        <script>
-            window.onload = function() {
+        </div>
 
-                var options = {
-                    chart: {
-                        type: 'donut',
-                        height: 350
-                    },
 
-                    series: @json($series),
-
-                    labels: @json($labels),
-
-                    responsive: [{
-                        breakpoint: 768,
-                        options: {
-                            chart: {
-                                width: '100%'
-                            },
-                            legend: {
-                                position: 'bottom'
-                            }
-                        }
-                    }]
-                };
-
-                var chart = new ApexCharts(document.querySelector("#DashboardChart"), options);
-                chart.render();
-            };
-        </script>
     </section>
+
+
+    <script>
+        window.onload = function() {
+            var optionsBar = {
+
+                chart: {
+                    type: 'bar',
+                    height: 400
+                },
+
+                series: @json($series),
+
+                xaxis: {
+                    categories: @json(array_values($meses))
+                },
+
+                plotOptions: {
+                    bar: {
+                        borderRadius: 0,
+                        horizontal: false
+                    }
+                },
+
+                dataLabels: {
+                    enabled: false
+                }
+            };
+
+            var chartBar = new ApexCharts(
+                document.querySelector("#graficoBarra"),
+                optionsBar
+            );
+
+            chartBar.render();
+
+
+
+
+            var optionsPizza = {
+
+                chart: {
+                    type: 'pie',
+                    height: 350
+                },
+
+                series: [
+                    {{ $activos }},
+                    {{ $inactivos }}
+                ],
+
+                labels: [
+                    'Concluidos',
+                    'Pendentes'
+                ],
+
+                responsive: [{
+                    breakpoint: 768,
+                    options: {
+                        chart: {
+                            width: '100%'
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }]
+            };
+
+            var chartPizza = new ApexCharts(
+                document.querySelector("#graficoPizza"),
+                optionsPizza
+            );
+
+            chartPizza.render();
+        }
+    </script>
 @endsection
