@@ -10,15 +10,12 @@ class Agendamento extends Model
     use HasFactory;
 
     protected $fillable = [
-        "data",
         "empresa_id",
-        "user_id",
-        "status",
+        "cliente_nome",
         "created_by",
         "updated_by",
         "deleted_by",
         "updated_at",
         "deleted_at",
-        "finished_at",
     ];
 }

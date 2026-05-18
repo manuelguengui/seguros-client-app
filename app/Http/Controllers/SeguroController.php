@@ -3,114 +3,84 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Seguro;
-use App\Http\Requests\seguro\SeguroRequest;
+use App\Models\Agendamento;
+use App\Models\Sinistro;
+use App\Models\Empresa;
 use Exception;
-use Illuminate\Support\Facades\Auth;
-
-
 
 class SeguroController extends Controller
 {
-
-    protected   $descricao;
-    protected   $seguro;
-    protected   $valor = 3000;
-
-    public function index(Request $req)
+    public function index()
     {
-        $seguros = Seguro::select("seguros.id", "seguro", "valor", "seguros.created_at", "seguros.updated_at", "uc.nome as created_by", "uu.nome as updated_by")
-            ->leftJoin("users as uc", "uc.id", "=", "seguros.created_by")
-            ->leftJoin("users as uu", "uu.id", "=", "seguros.updated_by");
+        if (!session()->has("empresa")) {
+            return redirect()->route("home")->withErrors(["sessao" => "Faça login para aceder a esta página."]);
+        }
 
-        if ($req->search)
-            $seguros->where("seguro", "like", "%$req->search%");
 
-        $seguros = $seguros->orderBy("created_at", "desc")->paginate(10);
+        $agendamentos = Agendamento::select("data", "id")->where("status", false)->orderBy("created_at", "desc")->get();
+
+       $pagamentos = Empresa::join("pagamento_seguros as pagamentos", "empresas.id", "=", "pagamentos.empresa_id")->where("empresas.id", session("empresa")->id)
+                ->join("seguros", "seguros.id", "=", "pagamentos.seguro_id")
+                ->whereIn('pagamentos.id', function ($query) {
+                    $query->selectRaw('MAX(id)')
+                        ->from('pagamento_seguros')
+                        ->groupBy('empresa_id'); // Removida a vírgula extra aqui
+                })
+                // Correção dos Joins: "tabela as alias"
+                ->leftJoin("users as uc", "uc.id", "=", "pagamentos.created_by")
+                ->leftJoin("users as uu", "uu.id", "=", "pagamentos.updated_by")
+                ->select(
+                    "seguros.seguro",
+                    "pagamentos.inicio_data_seguro", // Boa prática: especificar a tabela
+                    "pagamentos.fim_data_seguro",   // Boa prática: especificar a tabela
+                    "pagamentos.id as pagamento_id",
+                    "pagamentos.created_at",
+                    "pagamentos.updated_at",
+                    // Correção da seleção: selecionando a coluna correta (ex: name) usando o alias da tabela
+                    "uc.nome as created_by",
+                    "uu.nome as updated_by"
+                );
+
+                // dd($pagamento);
+
 
         $dados = [
-            "seguros" => $seguros,
+            "agendamentos" => $agendamentos,
+            "pagamentos" => $pagamentos,
         ];
-
-        return view("seguros.index", $dados);
-    }
-
-    // retornar formulário para editar o seguro
-    public function cadastro(Seguro $seguro)
-    {
-
-        return view('seguros.cadastrar');
+        return view('seguro.index', $dados);
     }
 
 
-    public function cadastrar(SeguroRequest $req)
+    public function agendar(Request $req)
     {
+
+        $req->validate([
+            "agendamento" => ["required"],
+            "nome" => ["required"],
+        ]);
+
+
         try {
-            $this->valor = $req->valor;
-            $this->seguro = $req->seguro;
-            $this->descricao = $req->descricao;
 
-
-            $seguro = Seguro::create([
-                "seguro" => $this->seguro,
-                "valor" => $this->valor,
-                "descricao" => $this->descricao,
-                "created_by" => Auth::user()->id ?? null,
+            $agendamento = Agendamento::where("id", $req->agendamento)
+            ->update([
+                "cliente_nome"=>$req->nome,
+                "empresa_id"=>(session("empresa")->id),
+                "status"=>true
             ]);
 
+            if($agendamento)
+                return back()->with("success", "Agendamento marcado");
 
-            if ($seguro) return redirect()->route('seguro')->with("success", "O seguro $this->seguro foi cadastrado com sucesso");
+            return back()->withErrors(["error"=>"Não foi possível marca esta data"]);
 
-            return redirect()->back()->withErrors(["error" => "Não foi possível cadastrar o seguro $this->seguro."]);
+
+
         } catch (Exception $th) {
-            return redirect()->back()->withErrors(["error" => "Algo ocorreu mal, tente novamente"]);
-        }
-    }
-
-
-
-    public function apagar(Seguro $seguro)
-    {
-        try {
-            $seguro->update([
-                "deleted_by" => Auth::user()->id ?? null,
-            ]);
-            if ($seguro->delete()) return redirect()->back()->with("success", "Seguro eliminado com sucesso");
-
-            return redirect()->back()->withErrors(["error" => "Não foi possível eliminar o seguro."]);
-        } catch (Exception $th) {
-            return redirect()->back()->withErrors(["error" => "Algo ocorreu mal, tenta novemente."]);
-        }
-    }
-
-    public function editar(Seguro $seguro)
-    {
-        $dados = [
-            "seguro" => $seguro,
-        ];
-        return view('seguros.cadastrar', $dados);
-    }
-
-    public function actualizar(Request $req, Seguro $seguro)
-    {
-        try {
-            $this->valor = $req->valor;
-            $this->seguro = $req->seguro;
-            $this->descricao = $req->descricao;
-
-            $seguro = $seguro->update([
-                "seguro" => $this->seguro,
-                "valor" => $this->valor,
-                "descricao" => $this->descricao,
-                "updated_by" => Auth::user()->id ?? null,
-            ]);
-
-
-            if ($seguro) return redirect()->route('seguro')->with("success", "Seguro atualizado com sucesso");
-
-            return redirect()->back()->withErrors(["error" => "Não foi possível atualizar o seguro."]);
-        } catch (Exception $th) {
-            return redirect()->back()->withErrors(["error" => "algo ocoreu mal, tenta novamente"]);
+            dd($th);
+            return back()->withErrors(["error"=>"Algo ocorreu mal, tenta novamente mais tarde"]);
+            
         }
     }
 }

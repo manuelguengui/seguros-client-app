@@ -25,17 +25,13 @@ class User extends Authenticatable
         'email',
         'perfil',
         'password',
-
-        
-        'doc',
-        'doc_num',
-        'data_nascimento',
-        'tel',
-        "tel_op",
-        "sexo",
-        "user",
+        'telefone',
+        'genero',
+        'data_de_nascimento',
+        'nacionalidade',
         "residencia",
         "foto",
+        "code",
         "created_by",
         "updated_by",
         "deleted_by",
@@ -46,7 +42,7 @@ class User extends Authenticatable
 
 
     protected $hidden = [
-        'senha',
+        'password',
         'remember_token',
     ];
 
@@ -59,17 +55,10 @@ class User extends Authenticatable
         ];
     }
 
-    public function funcionario()
-    {
-        return $this->hasOne(Funcionario::class);
-    }
+    public function carregar_foto(){
+        if($this->foto)
+            return asset("user/".$this->foto);
 
-    public function carregar_foto()
-    {
-        return Storage::url($this->foto);
-    }
-
-    public function get_alunos(){
-        return $this->belongsToMany(Curso::class, "alunos")->withTimestamps();
+        return asset("user.png");
     }
 }

@@ -1,76 +1,138 @@
-@extends('layout.app')
+@extends('layouts.app')
 @section('app')
-    @include('util.dashboardNav')
-    <h4 class="text-primary">Dashboard Sinistros</h4>
-    <section class="table-responsive">
+    @include('sinistro.util.navbar')
 
-        <section class="text-end">
-            <form action="{{ route('sinistros') }}" method="GET">
-                @csrf
+    <div class="container mt-5">
 
-                <div class="btn-group mb-1">
-                    <input type="search" name="search" class="form-control shadow-none" placeholder="Empresa, nif ou sinistro"
-                        value="{{ request('search') }}">
-                    <button type="submit" class="btn btn-outline-primary bi bi-search shadow-none"> </button>
+        <!-- Título -->
+        <div class="mb-4">
+            <h2 class="fw-bold">Gestão de Sinistros</h2>
+            <p class="text-muted">Acompanhe o estado do seu sinistro</p>
+        </div>
+
+        <!-- Card Principal -->
+        {{-- <div class="card shadow">
+            <div class="card-body">
+
+                <!-- Número -->
+                <h5 class="mb-3">Sinistro Nº SIN-2026-001</h5>
+
+                <!-- Estado -->
+                <span class="badge bg-warning text-dark mb-3">Em análise</span>
+
+                <!-- Informações -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Tipo de Sinistro:</strong>
+                        <p>Incêndio elétrico</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <strong>Data de Ocorrência:</strong>
+                        <p>10/04/2026</p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <strong>Data de Reporte:</strong>
+                        <p>11/04/2026</p>
+                    </div>
                 </div>
 
+                <!-- Descrição -->
+                <div class="mb-3">
+                    <strong>Descrição:</strong>
+                    <p>Curto-circuito causado por falha elétrica no sistema interno do supermercado.</p>
+                </div>
+
+                <!-- Upload de Imagens -->
+                <div class="mb-3">
+                    <strong>Enviar Provas:</strong>
+                    <input type="file" class="form-control">
+                </div>
+
+                <!-- Progresso -->
+                <div class="mb-4">
+                    <strong>Progresso:</strong>
+                    <div class="progress mt-2">
+                        <div class="progress-bar" style="width: 50%;">Em análise</div>
+                    </div>
+                </div>
+
+            </div>
+        </div> --}}
+
+
+
+        <!-- Histórico -->
+        <div class="card shadow mt-4">
+            <div class="card-body">
+                <h5>Histórico de Sinistros</h5>
+                <table class="table table-striped mt-3">
+                    <thead>
+                        <tr>
+                            <th>Nº</th>
+                            <th>Sinistro</th>
+                            <th>Estado</th>
+                            <th>Data</th>
+                            <th>Acção</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+
+                        {{-- {{dd(session("empresa"))}} --}}
+                        @foreach ($sinistros as $sinistro)
+                            {{-- @foreach (session('empresa')->sinistros as $sinistro) --}}
+                            <tr>
+                                <td>SIN-2026-001</td>
+                                <td>{{ $sinistro->sinistro }}</td>
+                                <td>
+                                    @if ($sinistro->status == 2)
+                                        <span class="badge bg-success">Aceite</span>
+                                    @elseif ($sinistro->status == 1)
+                                        <span class="badge bg-warning">Em analise</span>
+                                    @else
+                                        <span class="badge bg-danger">Regeitado</span>
+                                    @endif
+                                </td>
+
+
+                                <td>{{ $sinistro->data }}</td>
+
+                                <td><a href="{{ route('sinistro_detalhe', $sinistro->id) }}"
+                                        class="text-decoration-none">Ver detalhes</a></td>
+                            </tr>
+                        @endforeach
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <!-- Apoio ao Cliente -->
+        <div class="card shadow mt-4">
+            <form action="{{ route('mensagem') }}" method="POST">
+                @csrf
+                
+                <div class="card-body">
+                    <h5>Apoio ao Cliente</h5>
+                    <div class="form-group col-md-3">
+                        <label for="assunto">Asunto:</label>
+                        <input type="text" name="assunto" class="form-control shadow-none">
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea class="form-control shadow-none mb-3" name="mensagem" placeholder="Escreva sua mensagem..."></textarea>
+
+                    </div>
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                </div>
             </form>
-        </section>
-        <table class="table table-striped table-hover table-primary table-sm table-bordered">
-            <thead class="table-dark text-white">
-                <tr>
-                    <th class="text-center">#</th>
-                    <th>Empresa</th>
-                    <th class="text-center">N.I.F</th>
-                    <th class="text-center">Sinistro</th>
-                    <th class="text-center">Status</th>
-                    <th class="text-center">Data da ocorrência</th>
-                    <th class="text-center">Criado em</th>
-                    <th class="text-center">Actualizado em</th>
-                    <th class="text-center">Acção</th>
-                </tr>
-            </thead>
+        </div>
 
-            <tbody>
-                @forelse ($sinistros as $key => $sinistro)
-                    <tr>
-                        <td class="text-center">{{ ++$key }}</td>
-                        <td>{{ $sinistro->empresa ?? '' }}</td>
-                        <td class="text-center">{{ $sinistro->nif ?? '' }}</td>
-                        <td class="text-center">{{ $sinistro->sinistro ?? '' }}</td>
-                        <td class="text-center p-1">
-                            <span class="badge {{ $sinistro->status ?? '' ? 'bg-success' : 'bg-warning' }}">{{ $sinistro->status ?? '' ? 'Active' : 'Inativo' }}</span>
-                        </td>
-                        <td class="text-center">{{ $sinistro->data ?? '' }}</td>
-                        <td class="text-center">{{ $sinistro->created_at ?? '' }}</td>
-                        <td class="text-center">{{ $sinistro->updated_at ?? '' }}</td>
-                        <td class="text-center">
-                            {{-- <a href="{{ route('apagar_usuarios', $sinistro->id) }}" class="text-danger fs-6 mx-1"
-                                title="Apagar"><i class="bi bi-trash"></i></a>
-
-                            <a href="{{ route('editar_usuarios', $sinistro->id) }}" class="text-primary fs-6 mx-1"
-                                title="Editar"><i class="bi bi-pencil"></i></a> --}}
-
-                            <a href="{{ route('mostrar_usuarios', $sinistro->id) }}" class="text-dark fs-6 mx-1"
-                                title="Visualizar"><i class="bi bi-eye"></i></a>
-                        </td>
-
-
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="100">
-                            <div class="alert alert-warnin text-center fw-bolder">
-                                Nenhum sinistro encontrado para "{{ request('search') }}"
-                            </div>
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-
-
-
-        </table>
-    </section>
-    {{ $sinistros->links() }}
+    </div>
 @endsection
