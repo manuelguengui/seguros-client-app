@@ -41,9 +41,16 @@ Route::prefix("/sinistros")->group(function () {
 
 
 Route::get('/apolice', [ApoliceController::class, "index"])->name('apolice');
+Route::get('/imprimir', [ApoliceController::class, "imprimir"])->name('imprimir');
 
 Route::post('/logar', [EmpresaController::class, "logar"])->name('logar');
 Route::get('/sair', [EmpresaController::class, "sair"])->name('sair');
+
+Route::get("/recuperar_senha", [EmpresaController::class, "recuperar_senha"])->name("recuperar_senha");
+Route::post("/recuperar_senha", [EmpresaController::class, "recuperar_senha"])->name("recuperar");
+
+Route::get("/alterar_palavra_passe", [EmpresaController::class, "alterar_palavra_passe"])->name("alterar_palavra_passe");
+Route::put("/actualizar_palavra_passe", [EmpresaController::class, "actualizar_palavra_passe"])->name("actualizar_palavra_passe");
 
 
 // Route::get("/pdf", function(){

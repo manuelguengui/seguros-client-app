@@ -10,7 +10,7 @@
         /* Estilos customizados para um toque premium */
         .navbar {
             backdrop-filter: blur(10px);
-            background-color: rgba(255, 255, 255, 0.9) !important;
+            /* background-color: rgba(255, 255, 255, 0.9) !important; */
             transition: all 0.3s ease;
         }
 
@@ -53,11 +53,58 @@
         .user-avatar:hover {
             border-color: #0d6efd !important;
         }
-    </style>
+
+    /* 🌫️ FUNDO PROFISSIONAL (cinza + branco suave) */
+    body {
+      background: linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%);
+    }
+
+    /* HERO */
+    .carousel-caption {
+      bottom: 25%;
+    }
+
+    /* CARDS */
+    .service-card {
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .service-img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .service-card:hover .service-img {
+      transform: scale(1.05);
+    }
+
+    /* BOTÕES */
+    .btn-dark {
+      background-color: #2c3e50;
+      border: none;
+    }
+
+    .btn-dark:hover {
+      background-color: #1a252f;
+    }
+
+    /* TEXTO MAIS PROFISSIONAL */
+    h1, h2, h3 {
+      color: #2c3e50;
+    }
+  </style>
 </head>
 
 <body>
     
+    @include('layouts.navbar.login')
     {{-- <section class="container-fluid"> --}}
         @include('layouts.navbar.app')
         <div style="margin-top:70px;"> </div>

@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Sinistro;
+use App\Models\Cobertura;
+
 
 class Empresa extends Model
 {
@@ -20,7 +22,7 @@ class Empresa extends Model
     {
         return [
             'email_verified_at' => 'datetime',
-            'senha' => 'hashed',
+            'password' => 'hashed',
         ];
     }
 
@@ -48,5 +50,8 @@ class Empresa extends Model
         return $this->hasMany(Sinistro::class, "empresa_id", "id");
     }
 
+      public function coberturas(){
+        return $this->belongsToMany(Cobertura::class, "apolice_coberturas");
+    }
    
 }

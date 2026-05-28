@@ -1,6 +1,6 @@
 <header>
  
-    <nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm py-2">
+    <nav class="navbar navbar-expand-lg fixed-top navbar-light shadow-sm py-2">
         <div class="container px-4">
 
             <!-- LOGO -->
@@ -68,6 +68,12 @@
                                 Apolice
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link px-3 py-2 rounded-pill {{ Route::is('alterar_palavra_passe') ? 'active bg-primary text-white fw-semibold shadow-sm' : 'text-secondary' }}"
+                                href="{{ route('alterar_palavra_passe') }}">
+                                Alterar palavra-passe
+                            </a>
+                        </li>
                     @endsession
 
 
@@ -78,7 +84,7 @@
 
 
                     @if (!session()->has('empresa'))
-                        <button class="btn btn-primary btn-login rounded-pill px-4 py-2 fw-semibold"
+                        <button class="btn btn-primary btn-login shadow-none rounded-pill px-4 py-2 fw-semibold"
                             data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight">
                             Entrar
                         </button>
@@ -87,8 +93,8 @@
 
                     @session('empresa')
                         <div class="d-flex align-items-center gap-3 bg-light px-3 py-1 rounded-pill">
-                            <img src="" class="rounded-circle border border-2 user-avatar" width="35"
-                                height="35" style="object-fit: cover;" title="{{ session('empresa')->empresa }}">
+                            <img src="https://globalseguros.is-great.org/public/empresa/{{(session("empresa")->logo??"user.png")}}" class="rounded-circle border border-2 user-avatar" width="35"
+                                height="35" title="{{ session('empresa')->empresa??"" }}">
 
                             <a class="btn btn-link text-danger text-decoration-none p-0 fw-medium"
                                 href="{{ route('sair') }}" style="font-size: 0.85rem;">
@@ -103,4 +109,4 @@
         </div>
     </nav>
 </header>
-@include('layouts.navbar.login')
+

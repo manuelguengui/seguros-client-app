@@ -19,12 +19,17 @@ return [
 
 
   "STATUS_AGENDAMENTO" => [
-    0 => "Não Agendado",
-    1 => "Agendado",
+    1 => "Não Agendado",
+    2 => "Agendado",
   ],
 
 
 
- 
+   "SINISTRO_STATUS" => [
+    1 => "Negado",
+    2 => "Pendente",
+    3 => "Aceite",
+    
+  ],
 
 ];

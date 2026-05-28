@@ -1,67 +1,7 @@
 @extends("layouts.app")
 @section("app")
 
-<!DOCTYPE html>
-<html lang="pt">
 
-<head>
-  <meta charset="UTF-8">
-  <title>Plataforma de Seguros</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- BOOTSTRAP -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <style>
-    /* 🌫️ FUNDO PROFISSIONAL (cinza + branco suave) */
-    body {
-      background: linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%);
-    }
-
-    /* HERO */
-    .carousel-caption {
-      bottom: 25%;
-    }
-
-    /* CARDS */
-    .service-card {
-      border-radius: 12px;
-      transition: all 0.3s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-    }
-
-    .service-img {
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-    }
-
-    .service-card:hover .service-img {
-      transform: scale(1.05);
-    }
-
-    /* BOTÕES */
-    .btn-dark {
-      background-color: #2c3e50;
-      border: none;
-    }
-
-    .btn-dark:hover {
-      background-color: #1a252f;
-    }
-
-    /* TEXTO MAIS PROFISSIONAL */
-    h1, h2, h3 {
-      color: #2c3e50;
-    }
-  </style>
-</head>
-
-<body>
 
 <!-- 🔥 HERO SLIDER -->
 <div id="carouselHero" class="carousel slide carousel-fade" data-bs-ride="carousel">
@@ -219,10 +159,6 @@
   </div>
 </section>
 
-<!-- BOOTSTRAP JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-</body>
-</html>
 
 @endsection

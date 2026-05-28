@@ -17,10 +17,10 @@ class Mensagem extends Mailable
     private $email;
     private $assunto;
     private $mensagem;
-    public function __construct($empresa, $email, $assunto, $mensagem)
+    public function __construct($empresa, $assunto, $mensagem)
     {
-        $this->empresa = $empresa;
-        $this->email = $email;
+        $this->empresa = $empresa->nome;
+        $this->email = $empresa->email;
         $this->assunto = $assunto;
         $this->mensagem = $mensagem;
     }

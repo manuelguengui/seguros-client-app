@@ -40,6 +40,4 @@
 </section>
 
 
-
-</body>
     @endsection

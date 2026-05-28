@@ -1,17 +1,17 @@
 @extends('layouts.app')
 @section('app')
-    @include('sinistro.util.navbar')
+  @include('sinistro.util.navbar')
 
-    <div class="container mt-5">
+  <div class="container mt-5">
 
-        <!-- Título -->
-        <div class="mb-4">
-            <h2 class="fw-bold">Gestão de Sinistros</h2>
-            <p class="text-muted">Acompanhe o estado do seu sinistro</p>
-        </div>
+    <!-- Título -->
+    <div class="mb-4">
+      <h2 class="fw-bold">Gestão de Sinistros</h2>
+      <p class="text-muted">Acompanhe o estado do seu sinistro</p>
+    </div>
 
-        <!-- Card Principal -->
-        {{-- <div class="card shadow">
+    <!-- Card Principal -->
+    {{-- <div class="card shadow">
             <div class="card-body">
 
                 <!-- Número -->
@@ -63,76 +63,76 @@
 
 
 
-        <!-- Histórico -->
-        <div class="card shadow mt-4">
-            <div class="card-body">
-                <h5>Histórico de Sinistros</h5>
-                <table class="table table-striped mt-3">
-                    <thead>
-                        <tr>
-                            <th>Nº</th>
-                            <th>Sinistro</th>
-                            <th>Estado</th>
-                            <th>Data</th>
-                            <th>Acção</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+    <!-- Histórico -->
+    <div class="card shadow mt-4">
+      <div class="card-body">
+        <h5>Histórico de Sinistros</h5>
+        <table class="table table-striped mt-3">
+          <thead>
+            <tr>
+              <th>Nº</th>
+              <th>Sinistro</th>
+              <th>Estado</th>
+              <th>Data</th>
+              <th>Acção</th>
+            </tr>
+          </thead>
+          <tbody>
 
 
-                        {{-- {{dd(session("empresa"))}} --}}
-                        @foreach ($sinistros as $sinistro)
-                            {{-- @foreach (session('empresa')->sinistros as $sinistro) --}}
-                            <tr>
-                                <td>SIN-2026-001</td>
-                                <td>{{ $sinistro->sinistro }}</td>
-                                <td>
-                                    @if ($sinistro->status == 2)
-                                        <span class="badge bg-success">Aceite</span>
-                                    @elseif ($sinistro->status == 1)
-                                        <span class="badge bg-warning">Em analise</span>
-                                    @else
-                                        <span class="badge bg-danger">Regeitado</span>
-                                    @endif
-                                </td>
+            {{-- {{dd(session("empresa"))}} --}}
+            @foreach ($sinistros as $sinistro)
+              {{-- @foreach (session('empresa')->sinistros as $sinistro) --}}
+              <tr>
+                <td>SIN-2026-001</td>
+                <td>{{ $sinistro->sinistro }}</td>
+                <td>
+                  @if ($sinistro->status == 3)
+                    <span class="badge bg-success">{{ config('Util.SINISTRO_STATUS.3') }}</span>
+                  @elseif ($sinistro->status == 2)
+                    <span class="badge bg-warning">{{ config('Util.SINISTRO_STATUS.2') }}</span>
+                  @else
+                    <span class="badge bg-danger">{{ config('Util.SINISTRO_STATUS.1') }}</span>
+                  @endif
+                </td>
 
 
-                                <td>{{ $sinistro->data }}</td>
+                <td>{{ $sinistro->data }}</td>
 
-                                <td><a href="{{ route('sinistro_detalhe', $sinistro->id) }}"
-                                        class="text-decoration-none">Ver detalhes</a></td>
-                            </tr>
-                        @endforeach
-
-
-                    </tbody>
-                </table>
-            </div>
-        </div>
+                <td><a href="{{ route('sinistro_detalhe', $sinistro->id) }}" class="text-decoration-none">Ver detalhes</a>
+                </td>
+              </tr>
+            @endforeach
 
 
-        <!-- Apoio ao Cliente -->
-        <div class="card shadow mt-4">
-            <form action="{{ route('mensagem') }}" method="POST">
-                @csrf
-                
-                <div class="card-body">
-                    <h5>Apoio ao Cliente</h5>
-                    <div class="form-group col-md-3">
-                        <label for="assunto">Asunto:</label>
-                        <input type="text" name="assunto" class="form-control shadow-none">
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="mensagem">Mensagem</label>
-                        <textarea class="form-control shadow-none mb-3" name="mensagem" placeholder="Escreva sua mensagem..."></textarea>
-
-                    </div>
-                    <button type="submit" class="btn btn-primary">Enviar</button>
-                </div>
-            </form>
-        </div>
-
+          </tbody>
+        </table>
+      </div>
     </div>
+
+
+    <!-- Apoio ao Cliente -->
+    <div class="card shadow mt-4">
+      <form action="{{ route('mensagem') }}" method="POST">
+        @csrf
+
+        <div class="card-body">
+          <h5>Apoio ao Cliente</h5>
+          <div class="form-group col-md-3">
+            <label for="assunto">Asunto:</label>
+            <input type="text" name="assunto" class="form-control shadow-none">
+          </div>
+
+
+          <div class="form-group">
+            <label for="mensagem">Mensagem</label>
+            <textarea class="form-control shadow-none mb-3" name="mensagem" placeholder="Escreva sua mensagem..."></textarea>
+
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
 @endsection

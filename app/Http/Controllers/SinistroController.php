@@ -45,6 +45,12 @@ class SinistroController extends Controller
             "imagens" => ["required"],
             "imagens.*" => ["required"],
             "descricao" => ["min:5"],
+        ], [
+            "sinistro.required" => "O campo sinistro é obrigatório",
+            "data.required" => "O campo data é obrigatório",
+            "imagens.required" => "O campo imagens é obrigatório",
+            "imagens.*.required" => "Cada imagem é obrigatória",
+            "descricao.required" => "O campo descrição é obrigatório",
         ]);
 
         if (!session()->has("empresa")) {
@@ -100,13 +106,20 @@ class SinistroController extends Controller
 
     public function mensagem(Request $req)
     {
-        $req->validate([
-            "mensagem" => ["required"],
-            "assunto" => ["required"],
-        ]);
+        $req->validate(
+            [
+                "mensagem" => ["required"],
+                "assunto" => ["required"],
+            ],
+            [
+                "mensagem.required" => "O campo mensagem é obrigatório",
+                "assunto.required" => "O campo assunto é obrigatório",
+            ]
+        );
 
+        $empresa = session("empresa");
         try {
-            Mail::to(config('app.email'))->send(new Mensagem(session("empresa")->empresa, session("empresa")->email), $req->assunto, $req->mensagem);
+            Mail::to(config('app.email'))->send(new Mensagem($empresa, $req->assunto, $req->mensagem));
 
             return back()->with("success", "Mensagem enviada");
         } catch (Exception $th) {

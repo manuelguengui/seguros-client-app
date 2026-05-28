@@ -17,7 +17,7 @@
     <!-- Título -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="fw-bold">Consultar Apólice</h2>
-        <button class="btn btn-primary">Baixar PDF</button>
+        <a href="{{route('imprimir')}}" target="_blank" class="btn btn-primary shadow-none">Baixar PDF</a>
     </div>
 
     <!-- Dados principais -->
@@ -52,13 +52,17 @@
         </div>
         <div class="card-body">
             <ul class="list-group list-group-flush">
-                @foreach ($coberturas as $cobertura)
-                    
-                @endforeach
-                <li class="list-group-item d-flex justify-content-between">
+               
+
+                @forelse ($coberturas as $cobertura)
+                    <li class="list-group-item d-flex justify-content-between">
                     {{$cobertura->cobertura}}
                     <span class="badge bg-success">Ativo</span>
                 </li>
+                @empty
+                    <li class="alert alert-warning">Sem coberturas</li>
+                @endforelse
+                
                
             </ul>
         </div>
@@ -73,19 +77,19 @@
             <div class="col-md-4 mb-3">
                 <div class="border rounded p-3">
                     <div class="text-muted">Edifício</div>
-                    <div class="fw-bold fs-5">{{ number_format(($equipamentos->spaco??0) ?? 0, 2, ',', '.') }} Kz</div>
+                    <div class="fw-bold fs-5">{{ number_format(($equipamento->edificio??0) ?? 0, 2, ',', '.') }} Kz</div>
                 </div>
             </div>
             <div class="col-md-4 mb-3">
                 <div class="border rounded p-3">
                     <div class="text-muted">Equipamentos</div>
-                    <div class="fw-bold fs-5">{{ number_format(($equipamentos->equipamento??0) ?? 0, 2, ',', '.') }} Kz</div>
+                    <div class="fw-bold fs-5">{{ number_format(($equipamento->equipamento??0) ?? 0, 2, ',', '.') }} Kz</div>
                 </div>
             </div>
             <div class="col-md-4 mb-3">
                 <div class="border rounded p-3">
                     <div class="text-muted">Mercadorias</div>
-                    <div class="fw-bold fs-5">{{ number_format(($equipamentos->mercadorias??0) ?? 0, 2, ',', '.') }} Kz</div>
+                    <div class="fw-bold fs-5">{{ number_format(($equipamento->mercadoria??0) ?? 0, 2, ',', '.') }} Kz</div>
                 </div>
             </div>
         </div>
@@ -106,12 +110,12 @@
                 <div class="fw-semibold">{{ $apolice->forma_pagamento??"" }}</div>
             </div>
             <div class="col-md-4 mb-3">
-                <label class="form-label text-muted">Estado</label>
+                {{-- <label class="form-label text-muted">Estado</label>
                 @if ($apolice->status)
                     <span class="badge bg-success">Pago</span>
                 @else
                     <span class="badge bg-danger">Pendente</span>
-                @endif
+                @endif --}}
             </div>
         </div>
     </div>
